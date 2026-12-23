@@ -2446,7 +2446,7 @@ function drawBoard() {
 }
 function boardRow(fr, on) {
   const tot = totals(fr), P_ = players.find(q => q.frames === fr);
-  const tail = chaos() && MODE !== 'dare' ? `<div class="fr bon"><b>BONUS</b><div class="r"><i>+${P_?.bonus || 0}</i></div><div class="t">${(tot[tot.length - 1] || 0) + (P_?.bonus || 0)}</div></div>` : '';
+  const tail = chaos() && MODE !== 'dare' ? `<div class="fr bon"><b>보너스</b><div class="r"><i>+${P_?.bonus || 0}</i></div><div class="t">${(tot[tot.length - 1] || 0) + (P_?.bonus || 0)}</div></div>` : '';
   return fr.map((r, f) => {
     let rem = 10;
     const m = r.map(n => {
@@ -3020,7 +3020,7 @@ function dareThrow(q) {
 function dareOver() {
   state = 'over'; party = react = false; shot = ''; const D = dare, used = D.balls - D.left, s = D.ok ? 1 + (used <= (D.par || Math.ceil(D.balls / 2)) ? 1 : 0) + (D.got >= Math.min(3, D.cans || 2) || used === 1 ? 1 : 0) : 0, old = SV.stars[dareN] || 0;
   if (D.ok) { questEvent({ dare: 1, stars: Math.max(0, s - old) }); if (s > old) { SV.stars[dareN] = s; earn((s - old) * 4 + (old ? 0 : 4), "도전: " + D.n); } keep(); horn(); arp([0, 4, 7, 12, 16], 0.08); } else trombone();
-  open_('res', D.ok ? any("성공!", "식은 죽 먹기!", 'SMOOTH') : any('NOPE', "거의 됐어요. 사실은 아니고요.", "핀의 승리!"), b => { const h = document.createElement('div'); h.className = 'stars big'; h.innerHTML = [0, 1, 2].map(i => `<i class="${i < s ? 'on' : ''}"></i>`).join(''); const p = document.createElement('p'); p.textContent = D.ok ? `${D.n} in ${used} ball${used > 1 ? 's' : ''}. ${s < 3 ? "공을 아껴 쓰고 캔을 더 많이 모으면 별을 더 받습니다." : "별 세 개. 뽐내도 좋겠네요."}` : D.d; b.append(h, p, btn("다시 시도", () => startDare(dareN))); if (D.ok && dareN < DARES.length - 1) b.append(btn("다음 도전", () => startDare(dareN + 1), 'hot')); b.append(btn("도전 목록", () => showDares())); });
+  open_('res', D.ok ? any("성공!", "식은 죽 먹기!", '깔끔했어요!') : any('이번 판은 실패!', "거의 됐어요. 사실은 아니고요.", "핀의 승리!"), b => { const h = document.createElement('div'); h.className = 'stars big'; h.innerHTML = [0, 1, 2].map(i => `<i class="${i < s ? 'on' : ''}"></i>`).join(''); const p = document.createElement('p'); p.textContent = D.ok ? `${D.n} in ${used} ball${used > 1 ? 's' : ''}. ${s < 3 ? "공을 아껴 쓰고 캔을 더 많이 모으면 별을 더 받습니다." : "별 세 개. 뽐내도 좋겠네요."}` : D.d; b.append(h, p, btn("다시 시도", () => startDare(dareN))); if (D.ok && dareN < DARES.length - 1) b.append(btn("다음 도전", () => startDare(dareN + 1), 'hot')); b.append(btn("도전 목록", () => showDares())); });
 }
 
 // ---- menus
@@ -3029,7 +3029,7 @@ function open_(kind, head, fill) { const m = $('menu'); m.className = 'hud on ' 
 const shut = () => { $('menu').className = 'hud'; };
 const goHome = () => { shut(); $('home').onclick(); };
 const back = () => btn("뒤로", () => { if (title) shut(); else goHome(); });
-function showDares() { open_('dares', "도전", b => { const g = document.createElement('div'), open = Object.keys(SV.stars).length + 3; g.className = 'grid'; DARES.forEach((D, i) => { const c = btn('', () => startDare(i), i < open ? '' : 'locked'); c.disabled = i >= open; c.innerHTML = '<em></em><b></b><span></span><div class="stars"></div>'; c.children[0].textContent = i + 1; c.children[1].textContent = i < open ? D.n : 'LOCKED'; c.children[2].textContent = i < open ? D.d : "도전을 더 통과하세요."; c.children[3].innerHTML = [0, 1, 2].map(k => `<i class="${k < (SV.stars[i] || 0) ? 'on' : ''}"></i>`).join(''); g.append(c); }); b.append(g, back()); }); }
+function showDares() { open_('dares', "도전", b => { const g = document.createElement('div'), open = Object.keys(SV.stars).length + 3; g.className = 'grid'; DARES.forEach((D, i) => { const c = btn('', () => startDare(i), i < open ? '' : 'locked'); c.disabled = i >= open; c.innerHTML = '<em></em><b></b><span></span><div class="stars"></div>'; c.children[0].textContent = i + 1; c.children[1].textContent = i < open ? D.n : '잠김'; c.children[2].textContent = i < open ? D.d : "도전을 더 통과하세요."; c.children[3].innerHTML = [0, 1, 2].map(k => `<i class="${k < (SV.stars[i] || 0) ? 'on' : ''}"></i>`).join(''); g.append(c); }); b.append(g, back()); }); }
 const skinTex = f => canvasTex(1024, 512, f), dot = (x, a, b, q, c, ry = q) => { x.fillStyle = c; x.beginPath(); x.ellipse(a, b, q, ry, 0, 0, 7); x.fill(); };
 const SKINS = {
   STOCK: [0], MELON: [15, (x, w, h) => { x.fillStyle = '#2f9a2a'; x.fillRect(0, 0, w, h); x.strokeStyle = '#0c4a18'; x.lineWidth = 34; for (let i = 0; i < 10; i++) { x.beginPath(); for (let y = 0; y <= h; y += 16) x.lineTo((i + 0.5) * w / 10 + Math.sin(y * 0.06 + i) * 12, y); x.stroke(); } }], EIGHT: [25, (x, w, h) => { x.fillStyle = '#0d0b14'; x.fillRect(0, 0, w, h); for (const a of [0.25, 0.75]) { dot(x, w * a, h / 2, 96, '#fff'); x.fillStyle = '#0d0b14'; x.font = `150px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('8', w * a, h / 2 + 8); } }],
@@ -3235,7 +3235,7 @@ function drawPanel() {
   $('pow').lastElementChild.textContent = charging ? `힘 ${Math.round(speedOf(power) * 3.6)} km/h` : fingers ? "또는 여기를 누른 뒤 떼세요." : "힘";
   const f = $('crv').firstElementChild.style, k = -spin * 50; f.left = 50 + Math.min(0, k) + '%'; f.width = Math.abs(k) + '%';
   $('crv').children[1].style.left = 50 + k * 0.94 + '%';
-  $('crv').lastElementChild.textContent = Math.abs(spin) < 0.03 ? '◄ CURVE ►' : `CURVE ${spin > 0 ? 'LEFT' : 'RIGHT'} ${Math.round(Math.abs(spin) * 100)}%`;
+  $('crv').lastElementChild.textContent = Math.abs(spin) < 0.03 ? '◄ 커브 ►' : `커브 ${spin > 0 ? '왼쪽' : '오른쪽'} ${Math.round(Math.abs(spin) * 100)}%`;
   $('step').textContent = charging && wildness(speedOf(power), spin) > 0.35 ? "힘이 너무 셉니다! 타이밍을 맞춰 놓으세요!" : fingers ? (charging ? "손을 떼면 공을 던집니다!" : "레인을 위로 쓸어 올려 던지세요") : charging ? "좌우로 밀어 커브를 주고 손을 떼세요!" : "가리켜서 조준하고 길게 눌러 힘을 모으세요"; $('step').className = charging ? 'go' : '';
 }
 const setSpin = v => { spin = Math.abs(v) < 0.04 ? 0 : clamp(v, -1, 1); drawPanel(); showArrow(); };
