@@ -1,92 +1,41 @@
-<p align="center"><img src="logo.png" alt="Gutter Funk" width="520"></p>
+# 거터 펑크 (Gutter Funk) 한국어판
 
-<p align="center"><b>Bowling with real physics. And a chair in the way.</b><br>
-Runs in your browser, on a computer or a phone. Free, no account, no ads, one duck.</p>
+**[브라우저에서 플레이](https://sigco3111.github.io/GutterFunk/)** · [Remco Consten의 원본 저장소](https://github.com/RemcoConsten/GutterFunk) · [영문 원본 README](README.en.md)
 
-<p align="center"><img src="preview.webp" alt="A chair gets bowled over, fireworks go off above the lane, pins regret everything" width="720"></p>
+의자가 레인을 가로막고, 지붕에서는 바람이 불고, 달에서는 공이 다르게 구릅니다. 공이 미끄러지다 마찰이 생기면서 휘는 모습을 살린 브라우저 3D 볼링입니다. 첫 화면은 크리스마스 카드입니다. 모서리의 스위치를 끄면 일반 볼링장으로 바뀝니다.
 
-## Play
+## PC에서 본 한국어판
 
-**[Play Gutter Funk](https://remcoconsten.github.io/GutterFunk/)**
+![공개 한국어판을 PC 브라우저로 열어 직접 캡처한 크리스마스 시작 화면](desktop-landing.png)
 
-It starts as a Christmas card. The switch in the corner turns it back into a normal bowling alley, or as normal as it gets.
+## 조작법
 
-| | How to throw |
-|---|---|
-| **Mouse** | Point to aim, press and hold for power, slide sideways for curve, let go |
-| **Phone** | Set the curve bar, then swipe up the lane. Or hold the power bar and let go |
-| **Moving over** | Drag the ball sideways |
+| 기기 | 던지는 법 |
+| --- | --- |
+| PC | 마우스로 조준하고 눌러 힘을 모읍니다. 옆으로 움직이면 회전이 걸리고, 놓으면 던집니다. |
+| 터치 | 회전 막대를 조절하고 레인을 위로 쓸어 올리거나, 힘 막대를 길게 눌렀다 놓습니다. |
+| 양쪽 | 공을 좌우로 끌어 출발 위치를 옮길 수 있습니다. |
 
-## Install it as an app
+## 게임 내용
 
-Gutter Funk is a web app you can install. It gets its own icon, fills the screen and also works without internet.
+- 구역 전쟁에서는 라이벌 8명과 겨룹니다. 도전 43개와 같은 화면에서 번갈아 던지는 2인 모드도 있습니다.
+- 거리, 빙판, 옥상, 마트 7번 통로, 달의 레인 5개가 있습니다. 크리스마스 모드는 레인마다 음악도 바뀝니다.
+- 보조 목표는 65개입니다. 빈 캔으로 공 22종, 궤적 10종, 핀 의상과 강화 아이템을 살 수 있습니다.
+- 난장판 옵션을 끄면 장애물이 줄어듭니다. 화면이 끊기거나 휴대폰이 뜨거우면 화질을 낮추세요. 레이 트레이싱 반사는 기기 성능이 충분할 때 켜세요.
+- 진행 상황은 현재 브라우저에 저장됩니다. 초기화는 확인 후에만 적용되며, 웹 주소가 다르면 원본의 저장 데이터와 별개입니다.
 
-- **Android, Chrome or Edge:** press **Install the game** on the website, or choose *Install app* in the browser menu
-- **iPhone and iPad:** open the website in Safari, tap *Share*, then *Add to Home Screen*
-- **Mac, Safari:** *File*, then *Add to Dock*
+## 설치와 실행
 
-Open it once while you are online. After that the train tunnel is no longer an excuse.
+일반 웹 페이지로 바로 플레이하거나, 지원하는 브라우저에서 설치할 수 있습니다. Android의 Chrome/Edge에는 앱 설치, iPhone/iPad의 Safari에는 공유 → 홈 화면에 추가, Mac Safari에는 파일 → Dock에 추가가 있습니다. 게임을 온라인에서 먼저 열어야 오프라인 캐시가 준비됩니다. 영상은 오프라인 캐시에 포함하지 않았습니다.
 
-## Get it as a Windows program
+일반 레인 바로 가기 예: [`play.html?xmas=0&lane=MOON`](https://sigco3111.github.io/GutterFunk/play.html?xmas=0&lane=MOON). `lane`에 `STREET`, `ICE`, `ROOF`, `MARKET`, `MOON`을 쓸 수 있고, `go=turf`, `go=dare`, `go=duel`로 모드를 고를 수 있습니다.
 
-Prefer a real `.exe`? Everything for that is in the [`standalone`](standalone) folder.
+이 저장소에는 빌드 단계가 없습니다. 로컬에서 저장소 루트에 `python -m http.server`를 실행한 뒤 브라우저로 여세요. 렌더링과 물리에는 각각 three.js와 cannon-es를 사용합니다. 레인 마찰, 대부분의 모델과 텍스처, 소리와 음악은 원작에서 코드로 생성합니다.
 
-1. Download this repository: green **Code** button, then **Download ZIP**, and unzip it
-2. Open the `standalone` folder and double-click **`make-gutter-funk-exe.bat`**
-3. Wait for *Done*. **`GutterFunk.exe`** is now in the same folder
+## 번역과 출처
 
-You need internet once, while it builds. After that the exe works offline, and you can move it or give it to somebody else. More in the [standalone README](standalone/README.md).
+시작·설정·화면 안내·도전 43개·보조 목표 65개를 한국어로 옮겼습니다. 로고, 배경 간판과 일부 고유명사는 원본을 따릅니다. 원작자는 **Remco Consten**입니다. 이 저장소는 원작자의 공식 한국어판이 아닌 팬 번역 포크입니다. 원작 저장소에 게임 전체의 별도 라이선스는 명시되어 있지 않으며, 원작의 코드나 미디어에 새 라이선스를 부여하지 않습니다. 원작자가 요청하면 이 배포를 내리고 비공개로 전환하겠습니다.
 
-## Watch the trailers
-
-- [The Christmas trailer](trailers/gutter-funk-christmas-trailer.mp4): the official rules of a quiet Christmas
-- [The original trailer](trailers/gutter-funk-trailer.mp4): the official rules of bowling
-
-Press **Download** (or *View raw*) if GitHub does not play them.
-
-## What is in the box
-
-- **Three modes.** Turf War against 8 rivals, 43 Dares, and 2 Players on one screen
-- **Five lanes.** The street, an ice rink, a windy rooftop, supermarket aisle 7 and the moon. Each has its own trouble
-- **A shop.** 22 balls, 10 trails, outfits for the pins, and power-ups to go. You pay in empty cans
-- **65 side quests** and 11 power-ups
-- **Things in the way.** You will find out
-- **Christmas mode.** For every lane, with its own music. Also works in July
-
-<p align="center"><img src="lane-ice.jpg" width="19%" alt="Ice rink"> <img src="lane-roof.jpg" width="19%" alt="Rooftop"> <img src="lane-market.jpg" width="19%" alt="Supermarket"> <img src="lane-moon.jpg" width="19%" alt="Moon"> <img src="xlane-street.jpg" width="19%" alt="The street at Christmas"></p>
-
-## If it is too much
-
-| Button | What it does |
-|---|---|
-| **Chaos** | Off gives you plain bowling |
-| **Picture** | Auto, high, medium or low. Pick a lower one if your phone gets warm |
-| **Rays** | Ray traced reflections, for computers with a good graphics card |
-| **Lane** | Your rival picks, you pick, or it is a surprise |
-| **Start over** | Wipes your progress. It asks first |
-
-Progress is saved in your own browser and is not sent anywhere.
-
-## Shortcuts for links
-
-`play.html` opens the game directly. You can add:
-
-- `?xmas=1` or `?xmas=0` for Christmas or not
-- `?lane=STREET`, `ICE`, `ROOF`, `MARKET` or `MOON` to start on that lane
-- `?go=turf`, `dare` or `duel` to start in that mode
-
-For example: `play.html?xmas=0&lane=MOON`
-
-## Under the lane
-
-- [three.js](https://threejs.org) draws it, [cannon-es](https://github.com/pmndrs/cannon-es) helps with the physics. Both are included, both are MIT licensed, see [lib/LICENSES.txt](lib/LICENSES.txt)
-- The friction is its own code: the ball skids on the oil, grips, hooks and then rolls, like a real one
-- All models, textures, sounds and songs of the game are made with code. There are no downloaded 3D models
-- The font is Bangers, under the SIL Open Font License
-- There is nothing to build. To run it on your own computer, start a small web server in this folder, for example `python -m http.server`, and open `http://localhost:8000`
-
-## Credits
-
-A game by **Remco Consten**. Code by Claude Opus 5.6, which has never held a bowling ball. It shows.
-
-No pins were asked. Please put the chair back when you are done.
+- three.js와 cannon-es: [MIT 라이선스 및 저작권 표시](lib/LICENSES.txt)
+- Bangers: [SIL Open Font License](OFL-Bangers.txt)
+- Noto Sans KR의 한글 서브셋: [SIL Open Font License](OFL-NotoSansKR.txt)
